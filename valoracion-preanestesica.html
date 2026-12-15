@@ -692,6 +692,65 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 .formula-block{ background:linear-gradient(135deg,#5B12C9,#3D2BD9); }
 .definition{ background:linear-gradient(120deg,#0086A8,#0A7CFF); }
 .part-banner::before{ background:linear-gradient(135deg,#B5F000,#00C48C); }
+/* Identidad única (taller) */
+.id-auto{border:3px solid #1B5E20;background:#1B5E20;color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;margin:10px 0;line-height:1.45}
+.id-auto.wait{background:#0D47A1;border-color:#0D47A1}
+.id-auto b{font-size:1.1em}
+.id-auto button{margin-left:8px;border:2px solid #fff;background:transparent;color:#fff;border-radius:7px;padding:3px 10px;font-weight:700;cursor:pointer}
+.id-hint{font-size:.9em;font-weight:700;margin:6px 0 4px;color:#0D47A1}
+.id-hint.mal{color:#C62828}
+</style>
+
+<style id="gcalc-css">
+/* ══════════ CALCULADORA DEL TALLER ══════════
+   Tiene su propio carril: el texto nunca queda debajo de ella. */
+#gcalc-fab{position:fixed;bottom:18px;right:18px;width:58px;height:58px;border-radius:50%;border:0;
+  background:var(--a);color:#fff;font-size:25px;line-height:1;cursor:pointer;z-index:9998;
+  box-shadow:0 5px 0 var(--ink),0 10px 26px -8px var(--ink);}
+#gcalc-fab:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink);}
+body.gcalc-on #gcalc-fab{display:none;}
+#gcalc{position:fixed;bottom:18px;right:18px;width:286px;background:#fff;border:3px solid var(--ink);
+  border-radius:18px;box-shadow:0 8px 0 -2px var(--ink),0 18px 40px -14px var(--ink);
+  z-index:9999;display:none;overflow:hidden;font-family:var(--sans);}
+body.gcalc-on #gcalc{display:block;}
+body.gcalc-left #gcalc{right:auto;left:18px;}
+.gc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--a);color:#fff;
+  padding:9px 11px;font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;}
+.gc-head-btns{display:flex;gap:5px;}
+.gc-hb{background:#fff;color:var(--ink);border:0;width:25px;height:25px;border-radius:7px;cursor:pointer;
+  font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1;}
+.gc-body{padding:11px;}
+body.gcalc-min .gc-body{display:none;}
+body.gcalc-min #gcalc{width:214px;}
+.gc-prev{font-family:var(--mono);font-size:12px;color:var(--ink);min-height:15px;text-align:right;opacity:.75;}
+.gc-disp{background:#fff;border:3px solid var(--ink);color:var(--ink);padding:7px 11px;border-radius:12px;
+  text-align:right;font-family:var(--mono);font-size:22px;font-weight:700;min-height:44px;margin-bottom:9px;word-break:break-all;}
+.gc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.gc-k{padding:10px 0;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;
+  font-family:var(--mono);font-size:16px;font-weight:800;box-shadow:0 3px 0 var(--ink);transition:transform .06s;}
+.gc-k:active,.gc-k.gc-press{transform:translateY(3px);box-shadow:0 0 0 var(--ink);}
+.gc-k.op{background:var(--sky);border-color:var(--ink);color:#fff;box-shadow:0 3px 0 var(--ink);}
+.gc-k.cl{background:var(--red);border-color:var(--ink);color:#fff;box-shadow:0 3px 0 var(--ink);}
+.gc-k.bk{background:var(--mango);border-color:var(--ink);color:#fff;box-shadow:0 3px 0 var(--ink);font-size:18px;}
+.gc-k.eq{background:var(--mint);border-color:var(--ink);color:#fff;box-shadow:0 3px 0 var(--ink);}
+.gc-hint{font-size:11px;color:var(--ink);text-align:center;margin-top:8px;line-height:1.35;opacity:.8;}
+/* El botón flotante no tapa el final del documento */
+.page{padding-bottom:96px;}
+/* Carril propio en pantallas anchas: la calculadora no se superpone al texto */
+@media (min-width:1101px){
+  body.gcalc-on .page{padding-right:318px;}
+  body.gcalc-on.gcalc-min .page{padding-right:246px;}
+  body.gcalc-on.gcalc-left .page{padding-right:0;padding-left:318px;}
+  body.gcalc-on.gcalc-left.gcalc-min .page{padding-left:246px;}
+}
+/* En pantallas angostas se acuesta abajo y se reserva el espacio al final del taller */
+@media (max-width:1100px){
+  #gcalc,body.gcalc-left #gcalc{left:10px;right:10px;width:auto;max-width:330px;margin:0 auto;}
+  body.gcalc-on .page{padding-bottom:440px;}
+  body.gcalc-on.gcalc-min .page{padding-bottom:120px;}
+  .gc-side{display:none;}
+}
+@media print{#gcalc,#gcalc-fab{display:none !important;}}
 </style>
 </head>
 <body>
@@ -719,27 +778,38 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 
 <div class="toc"><div class="toc-title">Contenido — de la consulta preanestésica a la mañana de la cirugía</div>
 <div class="toc-part">PARTE I — ESTRATIFICACIÓN DEL RIESGO</div><ul>
-<li><span class="n">01</span><a href="#s-asa">Clasificación del Estado Físico ASA</a></li>
-<li><span class="n">02</span><a href="#s-rcri">Índice de Riesgo Cardíaco Revisado (RCRI / Lee)</a></li>
-<li><span class="n">03</span><a href="#s-mets">Capacidad Funcional — METs y DASI</a></li>
-<li><span class="n">04</span><a href="#s-algo">Algoritmo de Riesgo Cardiovascular y Riesgo Quirúrgico</a></li>
-<li><span class="n">05</span><a href="#s-otros">Otros Riesgos — AOS, Fragilidad, Pulmón y Anemia</a></li>
-<li><span class="n">06</span><a href="#s-labs">Exámenes Preoperatorios — Qué Pedir y Qué No</a></li>
+<li><span class="n">01</span><a href="#s-ident">Antes de Todo — Identificación, Consentimiento y Antecedentes</a></li>
+<li><span class="n">02</span><a href="#s-asa">Clasificación del Estado Físico ASA</a></li>
+<li><span class="n">03</span><a href="#s-rcri">Índice de Riesgo Cardíaco Revisado (RCRI / Lee)</a></li>
+<li><span class="n">04</span><a href="#s-mets">Capacidad Funcional — METs y DASI</a></li>
+<li><span class="n">05</span><a href="#s-algo">Algoritmo de Riesgo Cardiovascular y Riesgo Quirúrgico</a></li>
+<li><span class="n">06</span><a href="#s-otros">Otros Riesgos — AOS, Fragilidad, Pulmón y Anemia</a></li>
+<li><span class="n">07</span><a href="#s-labs">Exámenes Preoperatorios — Qué Pedir y Qué No</a></li>
 </ul>
 <div class="toc-part">PARTE II — PREPARACIÓN DEL PACIENTE</div><ul>
-<li><span class="n">07</span><a href="#s-ayuno">Ayuno Preoperatorio</a></li>
-<li><span class="n">08</span><a href="#s-meds">Medicamentos Cardiovasculares — Continuar o Suspender</a></li>
-<li><span class="n">09</span><a href="#s-antitromb">Antiagregantes y Anticoagulantes</a></li>
-<li><span class="n">10</span><a href="#s-endo">Diabetes y Medicamentos Endocrinos</a></li>
-<li><span class="n">11</span><a href="#s-snc">Sistema Nervioso, Dolor, Inmunosupresores y Otros</a></li>
+<li><span class="n">08</span><a href="#s-ayuno">Ayuno Preoperatorio</a></li>
+<li><span class="n">09</span><a href="#s-meds">Medicamentos Cardiovasculares — Continuar o Suspender</a></li>
+<li><span class="n">10</span><a href="#s-antitromb">Antiagregantes y Anticoagulantes</a></li>
+<li><span class="n">11</span><a href="#s-endo">Diabetes y Medicamentos Endocrinos</a></li>
+<li><span class="n">12</span><a href="#s-snc">Sistema Nervioso, Dolor, Inmunosupresores y Otros</a></li>
 </ul>
 </div>
 
 <!-- ═════════════ PARTE I ═════════════ -->
 <div class="part-banner">PARTE I — ESTRATIFICACIÓN DEL RIESGO<span>ASA · RCRI · Capacidad funcional · Algoritmo cardiovascular · Otros riesgos · Exámenes</span></div>
 
+<div class="section" id="s-ident">
+  <div class="section-header"><span class="section-number">SECCIÓN 1</span><span class="section-title">Antes de Todo — Identificación, Consentimiento y Antecedentes</span></div>
+  <h3>Identificación y consentimiento</h3>
+  <p>Antes de cualquier otra cosa se confirma: <strong>quién es</strong> el paciente (nombre completo y documento, contra la manilla), <strong>qué cirugía</strong> se le va a hacer, incluida la lateralidad (derecha o izquierda), y que el <strong>consentimiento anestésico</strong> esté firmado. Esto hace parte de la Lista de Verificación de Cirugía Segura de la OMS.</p>
+  <h3>Antecedentes que siempre se preguntan</h3>
+<ul class="content-list"><li><strong>Alergias:</strong> a medicamentos (antibióticos, AINE, relajantes musculares), al <strong>látex</strong> y a alimentos. Pregunte qué le pasó: no es lo mismo una náusea que una anafilaxia.</li><li><strong>Medicamentos</strong> que toma: anticoagulantes, antihipertensivos, hipoglucemiantes, insulina (qué hacer con cada uno, en las secciones de medicamentos).</li><li><strong>Enfermedades:</strong> cardiacas, pulmonares, renales, hepáticas, diabetes.</li><li><strong>Cirugías y anestesias previas</strong>, y si hubo complicaciones: náusea severa, despertar prolongado, vía aérea difícil.</li><li><strong>Familiares</strong> con complicaciones anestésicas: pueden sugerir <strong>hipertermia maligna</strong>.</li></ul>
+<div class="callout danger"><div class="callout-title">Nunca lo omita</div><p>Una alergia no preguntada puede terminar en anafilaxia en la mesa de cirugía. Las alergias se preguntan <strong>siempre</strong>, aunque estén en la historia clínica.</p></div>
+</div>
+
+<hr class="divider">
 <div class="section" id="s-asa">
-  <div class="section-header"><span class="section-number">SECCIÓN 1</span><span class="section-title">Clasificación del Estado Físico ASA</span></div>
+  <div class="section-header"><span class="section-number">SECCIÓN 2</span><span class="section-title">Clasificación del Estado Físico ASA</span></div>
   <div class="definition"><div class="definition-label">Definición</div><p>Sistema de la <em>American Society of Anesthesiologists</em> que clasifica el <strong>estado de salud basal</strong> del paciente, independientemente del tipo de cirugía. No es una escala de riesgo quirúrgico por sí sola, pero se correlaciona con la morbimortalidad perioperatoria y estandariza la comunicación entre profesionales. La ASA actualizó sus ejemplos en 2020 (adultos, pediatría y obstetricia).</p></div>
 
   <div class="diagram-wrap"><div class="diagram-title">Ilustración 1 — Clasificación ASA: definición y ejemplos</div>
@@ -758,7 +828,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 
 <hr class="divider">
 <div class="section" id="s-rcri">
-  <div class="section-header"><span class="section-number">SECCIÓN 2</span><span class="section-title">Índice de Riesgo Cardíaco Revisado (RCRI / Lee)</span></div>
+  <div class="section-header"><span class="section-number">SECCIÓN 3</span><span class="section-title">Índice de Riesgo Cardíaco Revisado (RCRI / Lee)</span></div>
   <p>El <strong>RCRI</strong> (Lee et al., 1999) estima el riesgo de complicaciones cardíacas mayores (MACE: muerte cardíaca, IAM, paro cardíaco) a 30 días en cirugía no cardíaca. Es la herramienta más validada y la recomendada por las guías AHA/ACC 2024 y ESC 2022, junto con calculadoras como <strong>NSQIP</strong> o <strong>AUB-HAS2</strong>.</p>
   <h3>Factores del RCRI (cada uno suma 1 punto)</h3>
   <div class="rcri-items">
@@ -800,7 +870,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 
 <hr class="divider">
 <div class="section" id="s-mets">
-  <div class="section-header"><span class="section-number">SECCIÓN 3</span><span class="section-title">Capacidad Funcional — METs y DASI</span></div>
+  <div class="section-header"><span class="section-number">SECCIÓN 4</span><span class="section-title">Capacidad Funcional — METs y DASI</span></div>
   <div class="definition"><div class="definition-label">Definición — MET</div><p>El <strong>MET</strong> (equivalente metabólico) es el costo energético de una actividad en relación con el consumo de O₂ en reposo: <strong>1 MET = 3.5 mL O₂/kg/min</strong>. El umbral clínico clásico es <strong>4 METs</strong> (subir dos pisos de escaleras o caminar una cuesta sin detenerse). No alcanzarlo se asocia a más complicaciones.</p></div>
 
   <div class="diagram-wrap"><div class="diagram-title">Escala de METs — actividades de referencia y umbral clínico</div>
@@ -831,7 +901,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 
 <hr class="divider">
 <div class="section" id="s-algo">
-  <div class="section-header"><span class="section-number">SECCIÓN 4</span><span class="section-title">Algoritmo de Riesgo Cardiovascular y Riesgo Quirúrgico</span></div>
+  <div class="section-header"><span class="section-number">SECCIÓN 5</span><span class="section-title">Algoritmo de Riesgo Cardiovascular y Riesgo Quirúrgico</span></div>
   <p>Las guías <strong>AHA/ACC 2024</strong> y <strong>ESC 2022</strong> proponen un enfoque por pasos que combina el <strong>paciente</strong> (RCRI, comorbilidades), la <strong>cirugía</strong> (riesgo inherente y urgencia) y la <strong>capacidad funcional</strong>. Evita tanto el sub-estudio como las pruebas que retrasan la cirugía sin mejorar el desenlace.</p>
   <ul class="steps">
     <li><span class="step-num">1</span><span><strong>¿Es una emergencia?</strong> → Operar; optimizar en paralelo y vigilar en el posoperatorio.</span></li>
@@ -861,7 +931,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 
 <hr class="divider">
 <div class="section" id="s-otros">
-  <div class="section-header"><span class="section-number">SECCIÓN 5</span><span class="section-title">Otros Riesgos — AOS, Fragilidad, Pulmón y Anemia</span></div>
+  <div class="section-header"><span class="section-number">SECCIÓN 6</span><span class="section-title">Otros Riesgos — AOS, Fragilidad, Pulmón y Anemia</span></div>
   <div class="two-col">
     <div class="col-card"><div class="col-card-title">STOP-Bang — Apnea obstructiva del sueño</div>
       <p><strong>S</strong>noring (ronquido fuerte) · <strong>T</strong>ired (somnolencia diurna) · <strong>O</strong>bserved apnea · <strong>P</strong>resión arterial alta · <strong>B</strong>MI &gt; 35 · <strong>A</strong>ge &gt; 50 · <strong>N</strong>eck (cuello &gt; 40 cm) · <strong>G</strong>énero masculino.</p>
@@ -884,7 +954,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 
 <hr class="divider">
 <div class="section" id="s-labs">
-  <div class="section-header"><span class="section-number">SECCIÓN 6</span><span class="section-title">Exámenes Preoperatorios — Qué Pedir y Qué No</span></div>
+  <div class="section-header"><span class="section-number">SECCIÓN 7</span><span class="section-title">Exámenes Preoperatorios — Qué Pedir y Qué No</span></div>
   <div class="callout clinical"><div class="callout-title">Principio</div><p>Un examen preoperatorio se pide para <strong>responder una pregunta clínica</strong> cuya respuesta cambiaría la conducta. Los exámenes «de rutina» en pacientes sanos para cirugía de bajo riesgo <strong>no reducen complicaciones</strong> y generan cascadas de estudios por falsos positivos (Choosing Wisely, NICE NG45).</p></div>
   <div class="table-wrap"><table><thead><tr><th>Examen</th><th>Pedir cuando…</th><th>No pedir de rutina en…</th></tr></thead>
   <tbody>
@@ -904,7 +974,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 <div class="part-banner">PARTE II — PREPARACIÓN DEL PACIENTE<span>Ayuno · Medicamentos cardiovasculares · Antitrombóticos · Diabetes y endocrino · SNC, dolor y otros</span></div>
 
 <div class="section" id="s-ayuno">
-  <div class="section-header"><span class="section-number">SECCIÓN 7</span><span class="section-title">Ayuno Preoperatorio</span></div>
+  <div class="section-header"><span class="section-number">SECCIÓN 8</span><span class="section-title">Ayuno Preoperatorio</span></div>
   <div class="table-wrap"><div class="table-caption">Tiempos mínimos de ayuno — cirugía electiva en pacientes sanos</div>
   <table><thead><tr><th>Ingesta</th><th>Adultos (ASA 2017/2023)</th><th>Niños</th><th>Nota clínica</th></tr></thead>
   <tbody>
@@ -922,7 +992,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 
 <hr class="divider">
 <div class="section" id="s-meds">
-  <div class="section-header"><span class="section-number">SECCIÓN 8</span><span class="section-title">Medicamentos Cardiovasculares — Continuar o Suspender</span></div>
+  <div class="section-header"><span class="section-number">SECCIÓN 9</span><span class="section-title">Medicamentos Cardiovasculares — Continuar o Suspender</span></div>
   <div class="definition"><div class="definition-label">Regla general</div><p>La mayoría de los medicamentos crónicos <strong>se continúan</strong>, incluida la dosis de la mañana de la cirugía con un sorbo de agua (permitido hasta 2 h antes). Se suspenden los que aumentan el riesgo perioperatorio (sangrado, hipotensión grave, hipoglucemia, cetoacidosis, interacciones) y <strong>nunca se suspenden de forma brusca</strong> los que producen rebote o abstinencia. Dé siempre la instrucción <strong>por escrito</strong>, con fechas concretas.</p></div>
   <div class="table-wrap"><div class="table-caption">Medicamentos cardiovasculares</div>
   <table><thead><tr><th>Grupo</th><th>Conducta</th><th>Fundamento / precaución</th></tr></thead>
@@ -940,7 +1010,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 
 <hr class="divider">
 <div class="section" id="s-antitromb">
-  <div class="section-header"><span class="section-number">SECCIÓN 9</span><span class="section-title">Antiagregantes y Anticoagulantes</span></div>
+  <div class="section-header"><span class="section-number">SECCIÓN 10</span><span class="section-title">Antiagregantes y Anticoagulantes</span></div>
   <p>La decisión equilibra dos riesgos: el <strong>trombótico</strong> del paciente (stent reciente, válvula mecánica, ACV o TEV recientes) y el <strong>hemorrágico</strong> de la cirugía. Las cirugías en espacios cerrados (neurocirugía, canal raquídeo, cámara posterior del ojo) y la anestesia neuroaxial tienen las exigencias más estrictas.</p>
   <div class="table-wrap"><div class="table-caption">Antiagregantes plaquetarios (ESC 2022)</div>
   <table><thead><tr><th>Fármaco</th><th>Conducta</th><th>Última dosis antes de la cirugía (si se suspende)</th></tr></thead>
@@ -977,7 +1047,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 
 <hr class="divider">
 <div class="section" id="s-endo">
-  <div class="section-header"><span class="section-number">SECCIÓN 10</span><span class="section-title">Diabetes y Medicamentos Endocrinos</span></div>
+  <div class="section-header"><span class="section-number">SECCIÓN 11</span><span class="section-title">Diabetes y Medicamentos Endocrinos</span></div>
   <div class="table-wrap"><div class="table-caption">Antidiabéticos — conducta perioperatoria</div>
   <table><thead><tr><th>Fármaco</th><th>Conducta</th><th>Riesgo que se evita / nota</th></tr></thead>
   <tbody>
@@ -985,7 +1055,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
     <tr><td class="hl">Sulfonilureas (glibenclamida, glimepirida)</td><td class="amber">Omitir el día de la cirugía</td><td class="warn">Hipoglucemia prolongada durante el ayuno</td></tr>
     <tr><td class="hl">Inhibidores DPP-4 (sitagliptina, linagliptina)</td><td class="ok">Pueden continuarse</td><td>Bajo riesgo de hipoglucemia</td></tr>
     <tr><td class="hl">Inhibidores SGLT2 (empagliflozina, dapagliflozina, canagliflozina)</td><td class="warn">SUSPENDER 3 días antes (ertugliflozina: 4 días)</td><td><strong>Cetoacidosis euglucémica</strong> (glucosa casi normal con acidosis). AHA/ACC 2024: 3–4 días. Si no se suspendieron: medir cetonas y gases; en urgencia, vigilancia estrecha</td></tr>
-    <tr><td class="hl">Agonistas GLP-1 (semaglutida, liraglutida, dulaglutida, tirzepatida)</td><td class="amber">Por lo general CONTINUAR</td><td>Retraso del vaciamiento gástrico → riesgo de aspiración. En riesgo alto: dieta líquida 24 h previas, ecografía gástrica, considerar suspender (Sección 7)</td></tr>
+    <tr><td class="hl">Agonistas GLP-1 (semaglutida, liraglutida, dulaglutida, tirzepatida)</td><td class="amber">Por lo general CONTINUAR</td><td>Retraso del vaciamiento gástrico → riesgo de aspiración. En riesgo alto: dieta líquida 24 h previas, ecografía gástrica, considerar suspender (Sección 8)</td></tr>
     <tr><td class="hl">Insulina basal (glargina, detemir, degludec)</td><td class="ok">Dar el 75–80% de la dosis la noche anterior (o la mañana si es su horario)</td><td>Evita la hiperglucemia y la cetosis; reducir más si hay hipoglucemias</td></tr>
     <tr><td class="hl">Insulina NPH</td><td class="amber">50% de la dosis de la mañana</td><td>Con infusión de dextrosa si el ayuno se prolonga</td></tr>
     <tr><td class="hl">Insulina rápida / ultrarrápida (prandial)</td><td class="warn">Omitir mientras esté en ayuno</td><td>Usar escala de corrección; glucemia cada 1–2 h</td></tr>
@@ -1002,7 +1072,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 
 <hr class="divider">
 <div class="section" id="s-snc">
-  <div class="section-header"><span class="section-number">SECCIÓN 11</span><span class="section-title">Sistema Nervioso, Dolor, Inmunosupresores y Otros</span></div>
+  <div class="section-header"><span class="section-number">SECCIÓN 12</span><span class="section-title">Sistema Nervioso, Dolor, Inmunosupresores y Otros</span></div>
   <div class="table-wrap"><div class="table-caption">Neurología y psiquiatría</div>
   <table><thead><tr><th>Fármaco</th><th>Conducta</th><th>Fundamento / precaución</th></tr></thead>
   <tbody>
@@ -1054,7 +1124,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
   <div style="font-family:var(--sans);font-size:11.5pt;line-height:1.8;"><strong>Parte I — Estratificación del riesgo (6.25 pts):</strong> M1 Reto 1 · Triaje · M2 Reto 2 · Detecta el riesgo oculto · M3 Reto 3 · No todo se optimiza en quirófano · M4 Reto 4 · Cambia el chip · M5 Herramientas de riesgo<br><strong>Parte II — Preparación del paciente (4.50 pts):</strong> M6 Ayuno preoperatorio · M7 ¿Continuar o suspender? · M8 Antitrombóticos y diabetes</div>
   <div style="font-family:var(--mono);font-size:12pt;font-weight:600;color:var(--navy);margin-top:8px;border-top:2px solid var(--navy);padding-top:6px;">NOTA FINAL = puntos obtenidos ÷ 10.75 × 5 → sobre 5.00</div>
 </div>
-<div class="part-banner">Parte I — Estratificación del riesgo<span>Secciones 1 a 6 de la teoría</span></div>
+<div class="part-banner">Parte I — Estratificación del riesgo<span>Secciones 1 a 7 de la teoría</span></div>
 <div class="module" id="mod-1" data-mod="1" data-part="R">
 <div class="module-header"><span class="module-tag">MÓDULO 1</span><span class="module-title">Reto 1 · Triaje — ¿Puede entrar a quirófano sin ampliar estudios?</span><span class="module-pts">🤖 1.25 pts autocorregible</span></div>
 <div class="module-body">
@@ -1166,7 +1236,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 <div class="ex-item" data-pts="0.5">
 <div class="ex-label"><span class="ex-num">5.2</span> Calcule el DASI <span class="ex-pts-auto">🤖 0.50 pts</span></div>
 <div class="ex-context">La paciente puede: cuidarse sola, caminar dentro de la casa, caminar 1–2 cuadras, subir un piso de escaleras, trabajo doméstico liviano y moderado. No corre, no hace trabajo pesado, ni jardín, ni deporte.</div>
-<div class="calc-block"><div class="answer-line">Puntaje DASI (use la tabla de la Sección 3) = <input autocomplete="off" data-q="==gf1kjL4Ejf" class="ans-input ans-sm" inputmode="decimal" placeholder="?"> puntos</div></div>
+<div class="calc-block"><div class="answer-line">Puntaje DASI (use la tabla de la Sección 4) = <input autocomplete="off" data-q="==gf1kjL4Ejf" class="ans-input ans-sm" inputmode="decimal" placeholder="?"> puntos</div></div>
 <div class="mc-row"><span class="mc-label">Interpretación del puntaje:</span><select autocomplete="off" class="mc-select" onchange="chk(this,'hf83by9','h_fb23')"><option value="">— elegir —</option><option>DASI &gt; 34: buena capacidad funcional</option><option>DASI ≤ 34: capacidad funcional reducida</option><option>El DASI solo se usa en niños</option></select><span class="fb" id="h_fb23"></span></div>
 <div class="mc-row"><span class="mc-label">Con DASI ≤ 34, ¿qué indica el estudio METS?</span><select autocomplete="off" class="mc-select" onchange="chk(this,'h1kl6sqk','h_fb24')"><option value="">— elegir —</option><option>Menor riesgo de complicaciones</option><option>Mayor riesgo de muerte o IAM a 30 días</option><option>Que el DASI no predice nada</option><option>Que debe hacerse coronariografía</option></select><span class="fb" id="h_fb24"></span></div>
 </div>
@@ -1179,7 +1249,7 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 </div>
 </div>
 </div>
-<div class="part-banner">Parte II — Preparación del paciente<span>Secciones 7 a 11 de la teoría</span></div>
+<div class="part-banner">Parte II — Preparación del paciente<span>Secciones 8 a 12 de la teoría</span></div>
 <div class="module" id="mod-6" data-mod="6" data-part="P">
 <div class="module-header"><span class="module-tag">MÓDULO 6</span><span class="module-title">Ayuno preoperatorio</span><span class="module-pts">🤖 1.00 pts autocorregible</span></div>
 <div class="module-body">
@@ -1268,14 +1338,23 @@ footer{ max-width:980px; margin:0 auto; padding:24px 20px; display:flex; justify
 
 <div class="send-box" id="sendBox">
   <h3>📤 Enviar taller al docente</h3>
-  <p class="send-help">Escriba su nombre <strong>tal como aparece en la lista de la rotación</strong>. Al enviar, los módulos que falten se califican, la nota llega directamente al docente y el taller se <strong>reinicia en blanco</strong>. <strong>Solo se permite UN envío por estudiante.</strong></p>
-  <div class="send-grid">
-    <label>Primer nombre<input class="id-input" id="stN1" type="text" autocomplete="off" maxlength="40"></label>
-    <label>Primer apellido<input class="id-input" id="stA1" type="text" autocomplete="off" maxlength="40"></label>
-    <label>Segundo apellido<input class="id-input" id="stA2" type="text" autocomplete="off" maxlength="40"></label>
-    <label>Universidad<select class="id-input" id="stUni" autocomplete="off"><option value="">— Seleccione su universidad —</option><option>Universidad de La Sabana</option><option>Universidad El Bosque</option><option>Universidad San Martín</option><option>Universidad UDCA</option><option>Universidad Antonio Nariño</option><option>Universidad del Rosario</option></select></label>
+  <p class="send-help">La nota se envía a su <strong>registro de la rotación</strong>. Al enviar, los módulos que falten se califican, la nota llega directamente al docente y el taller se <strong>reinicia en blanco</strong>. <strong>Solo se permite UN envío por estudiante.</strong></p>
+  <div class="id-auto" id="idAuto">⏳ Buscando su registro…</div>
+  <div id="idLista" style="display:none">
+    <div class="send-grid">
+      <label>Universidad<select class="id-input" id="stUni" autocomplete="off"><option value="">— Seleccione su universidad —</option><option>Universidad de La Sabana</option><option>Universidad El Bosque</option><option>Universidad San Martín</option><option>Universidad UDCA</option><option>Universidad Antonio Nariño</option><option>Universidad del Rosario</option><option>Universidad Militar Nueva Granada</option><option>Universidad Nacional de Colombia</option></select></label>
+      <label>Su nombre<select class="id-input" id="stEst" autocomplete="off"><option value="">— Primero elija su universidad —</option></select></label>
+    </div>
+    <div class="id-hint" id="stHint"></div>
   </div>
-  <label class="send-chk"><input type="checkbox" id="stSin2" autocomplete="off" onchange="var a=document.getElementById('stA2');a.disabled=this.checked;if(this.checked)a.value='';"> No tengo segundo apellido</label>
+  <div id="idManual" style="display:none">
+    <div class="send-grid">
+      <label>Primer nombre<input class="id-input" id="stN1" type="text" autocomplete="off" maxlength="40"></label>
+      <label>Primer apellido<input class="id-input" id="stA1" type="text" autocomplete="off" maxlength="40"></label>
+      <label>Segundo apellido<input class="id-input" id="stA2" type="text" autocomplete="off" maxlength="40"></label>
+    </div>
+    <label class="send-chk"><input type="checkbox" id="stSin2" autocomplete="off" onchange="var a=document.getElementById('stA2');a.disabled=this.checked;if(this.checked)a.value='';"> No tengo segundo apellido</label>
+  </div>
   <button type="button" class="send-btn" id="btnEnviar" onclick="enviarTaller()">📤 ENVIAR TALLER</button>
   <div class="send-msg" id="sendMsg"></div>
 </div>
@@ -1520,22 +1599,99 @@ function sinResponder(){
 function msgEnvio(txt, tipo){ var m=document.getElementById('sendMsg'); m.textContent=txt; m.className='send-msg'+(txt?' '+(tipo||'err'):''); }
 function limpiaNombre(x){ return String(x||'').replace(/\s+/g,' ').trim(); }
 
+/* ═══════════ IDENTIDAD ÚNICA (taller) ═══════════
+   1) Si entra por el portal (Cloudflare), se toma su CORREO y se busca en la lista de estudiantes → «Enviando como…».
+   2) Si no, el estudiante ELIGE su nombre de la lista (universidad → nombre).
+   3) «No aparezco en la lista» → escribe su nombre; la nota queda marcada «Sin registrar» para revisión.
+   La nota viaja con el ID del estudiante: llega a la misma fila que el examen, el práctico y las notas docentes. */
+var IDT = { correo:'', est:null, lista:[], modo:'' };
+var IDT_OTRO = '__otro__', IDT_SINREG = 'SIN-REGISTRO';
+function idtUniK(u){ return String(u||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ')
+  .split(/\s+/).filter(function(w){ return w && ['universidad','de','la','del','el','u','nueva','granada','colombia','fundacion','universitaria'].indexOf(w)<0; }).join(' '); }
+function idtEsc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function idtPost(d){ return fetch(SHEETS_URL,{ method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(d) }).then(function(r){ return r.json(); }); }
+function idtHint(t,mal){ var h=document.getElementById('stHint'); h.textContent=t; h.className='id-hint'+(mal?' mal':''); }
+function idtAuto(){
+  IDT.modo='auto';
+  var a=document.getElementById('idAuto'); a.className='id-auto'; a.style.display='';
+  a.innerHTML='✓ Enviando como: <b>'+idtEsc(IDT.est.nombre)+'</b><br>'+idtEsc(IDT.est.universidad)+
+    ' <button type="button" onclick="idtLista()">No soy yo</button>';
+  document.getElementById('idLista').style.display='none'; document.getElementById('idManual').style.display='none';
+}
+function idtLista(msg){
+  IDT.modo='lista'; document.getElementById('idAuto').style.display='none';
+  document.getElementById('idLista').style.display='';
+  if(msg) idtHint(msg,true);
+  if(!IDT.lista.length){
+    idtPost({action:'listaEstudiantes', clave:CLAVE_TALLER}).then(function(d){
+      if(d&&d.ok){ IDT.lista=d.estudiantes||[]; idtPintar(); } else idtHint('No se pudo traer la lista: use «No aparezco en la lista».',true);
+    }).catch(function(){ idtHint('Sin conexión para traer la lista: use «No aparezco en la lista» o intente más tarde.',true); idtPintar(); });
+  } else idtPintar();
+}
+function idtPintar(){
+  var uni=document.getElementById('stUni').value, sel=document.getElementById('stEst'), prev=sel.value;
+  if(!uni){ sel.innerHTML='<option value="">— Primero elija su universidad —</option>'; idtElegir(); return; }
+  var l=IDT.lista.filter(function(e){ return idtUniK(e.universidad)===idtUniK(uni); }).sort(function(a,b){ return a.nombre.localeCompare(b.nombre,'es'); });
+  sel.innerHTML='<option value="">— Seleccione su nombre ('+l.length+') —</option>'+l.map(function(e){ return '<option value="'+idtEsc(e.id)+'">'+idtEsc(e.nombre)+'</option>'; }).join('')+
+    '<option value="'+IDT_OTRO+'">✎ No aparezco en la lista (escribir mi nombre)</option>';
+  if(prev && (prev===IDT_OTRO || l.some(function(e){ return e.id===prev; }))) sel.value=prev;
+  idtElegir();
+}
+function idtElegir(){
+  var v=document.getElementById('stEst').value;
+  document.getElementById('idManual').style.display = v===IDT_OTRO ? '' : 'none';
+  if(v===IDT_OTRO) idtHint('Escriba su nombre. Su nota quedará marcada «Sin registrar» y el docente la revisará. Si no se ha registrado, llene el formulario de registro.',true);
+  else if(document.getElementById('idLista').style.display!=='none' && !IDT.correoMsg) idtHint('');
+}
+// Devuelve {id, nombre, uni, n1, a1, a2} o {error}
+function idtQuien(){
+  var e=null;
+  if(IDT.modo==='auto') e=IDT.est;
+  else {
+    var uni=document.getElementById('stUni').value, v=document.getElementById('stEst').value;
+    if(!uni) return {error:'⚠ Seleccione su universidad.'};
+    if(!v) return {error:'⚠ Seleccione su nombre de la lista (o «No aparezco en la lista»).'};
+    if(v!==IDT_OTRO){ e=IDT.lista.filter(function(x){ return x.id===v; })[0]; if(!e) return {error:'⚠ Seleccione su nombre de la lista.'}; }
+    else {
+      var n1=limpiaNombre(document.getElementById('stN1').value), a1=limpiaNombre(document.getElementById('stA1').value);
+      var sin2=document.getElementById('stSin2').checked, a2=sin2?'':limpiaNombre(document.getElementById('stA2').value);
+      var letras=/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' -]+$/;
+      if(!n1||!a1) return {error:'⚠ Escriba su primer nombre y su primer apellido.'};
+      if(!sin2 && !a2) return {error:'⚠ Escriba su segundo apellido o marque «No tengo segundo apellido».'};
+      if(!letras.test(n1+a1+a2)) return {error:'⚠ El nombre solo puede tener letras.'};
+      return {id:IDT_SINREG, nombre:[n1,a1,a2].filter(Boolean).join(' '), uni:uni, n1:n1, a1:a1, a2:a2};
+    }
+  }
+  var t=String(e.nombre).trim().split(/\s+/);
+  return {id:e.id, nombre:e.nombre, uni:e.universidad, n1:t[0], a1:t.length>=3?t[t.length-2]:(t[1]||''), a2:t.length>=3?t[t.length-1]:''};
+}
+function idtIniciar(){
+  document.getElementById('stUni').addEventListener('change',idtPintar);
+  document.getElementById('stEst').addEventListener('change',idtElegir);
+  var a=document.getElementById('idAuto'); a.className='id-auto wait';
+  var fin=function(msg){ idtLista(msg); };
+  if(!window.fetch) return fin();
+  fetch('/cdn-cgi/access/get-identity',{credentials:'include'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+    .then(function(d){
+      if(!(d&&d.email)) return fin();
+      IDT.correo=String(d.email).toLowerCase();
+      return idtPost({action:'quienSoy', clave:CLAVE_TALLER, correo:IDT.correo}).then(function(q){
+        if(q&&q.ok&&q.registrado){ IDT.est={id:q.id, nombre:q.nombre, universidad:q.universidad}; idtAuto(); }
+        else { IDT.correoMsg=1; fin('⚠ Su correo '+IDT.correo+' no aparece en la lista de estudiantes. Elija su nombre abajo o llene el formulario de registro.'); }
+      }).catch(function(){ fin(); });
+    });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',idtIniciar); else idtIniciar();
+
 async function enviarTaller(){
   if(window.__enviado) return;
-  var n1=limpiaNombre(document.getElementById('stN1').value);
-  var a1=limpiaNombre(document.getElementById('stA1').value);
-  var sin2=document.getElementById('stSin2').checked;
-  var a2=sin2?'':limpiaNombre(document.getElementById('stA2').value);
-  var uni=document.getElementById('stUni').value;
-  var letras=/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' -]+$/;
-  if(!n1||!a1) return msgEnvio('⚠ Escriba su primer nombre y su primer apellido.');
-  if(!sin2 && !a2) return msgEnvio('⚠ Escriba su segundo apellido o marque «No tengo segundo apellido».');
-  if(!letras.test(n1+a1+a2)) return msgEnvio('⚠ El nombre solo puede tener letras.');
-  if(!uni) return msgEnvio('⚠ Seleccione su universidad.');
+  var who=idtQuien();
+  if(who.error) return msgEnvio(who.error);
+  var n1=who.n1, a1=who.a1, a2=who.a2, uni=who.uni;
   if(SHEETS_URL.indexOf('script.google.com')<0) return msgEnvio('⚠ El envío aún no está configurado. Avise al docente.');
 
   var faltan=sinResponder();
-  var aviso='Va a enviar el taller a nombre de:\n\n   '+[n1,a1,a2].filter(Boolean).join(' ')+'\n   '+uni+'\n\n';
+  var aviso='Va a enviar el taller a nombre de:\n\n   '+who.nombre+'\n   '+uni+'\n\n';
   if(faltan) aviso+='⚠ Tiene '+faltan+' respuesta(s) SIN contestar: valen 0.\n\n';
   aviso+='Los módulos sin corregir se califican ahora. Después del envío NO se puede modificar ni volver a enviar.\n\n¿Enviar?';
   if(!confirm(aviso)) return;
@@ -1548,7 +1704,7 @@ async function enviarTaller(){
   var nf=notaFinal(), mods={};
   Object.keys(MAXM).forEach(function(k){ mods['M'+k]=Math.round((pts[k]||0)*100)/100; });
   var datos={ action:'taller', clave:CLAVE_TALLER, taller:TALLER_NOMBRE,
-    nombre1:n1, apellido1:a1, apellido2:a2, nombre:[n1,a1,a2].filter(Boolean).join(' '),
+    nombre1:n1, apellido1:a1, apellido2:a2, nombre:who.nombre, idEstudiante:who.id, correo:(IDT.modo==='auto'?IDT.correo:''),
     universidad:uni, nota:nf.fin, parte1:nf.p1, parte2:nf.p2, modulos:mods, codigo:generarCodigoUnico() };
 
   var ctrl=('AbortController' in window)?new AbortController():null, tmo=setTimeout(function(){ if(ctrl) ctrl.abort(); },45000);
@@ -1558,8 +1714,9 @@ async function enviarTaller(){
     if(!res.ok) throw new Error(res.error||'No se pudo registrar la nota.');
     window.__enviado=true;
     limpiarTaller();
-    ['stN1','stA1','stA2'].forEach(function(id){ var e=document.getElementById(id); e.value=''; e.disabled=true; });
-    document.getElementById('stSin2').checked=false; document.getElementById('stUni').selectedIndex=0;
+    ['stN1','stA1','stA2','stEst','stUni'].forEach(function(id){ var e=document.getElementById(id); if(e.tagName==='INPUT') e.value=''; e.disabled=true; });
+    document.getElementById('stSin2').checked=false;
+    var ia=document.getElementById('idAuto'); if(ia){ var bb=ia.querySelector('button'); if(bb) bb.remove(); }
     btn.disabled=true; btn.textContent='✓ Taller enviado';
     var esc=function(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
     document.getElementById('sendOkBody').innerHTML='<b>'+esc(res.nombre||datos.nombre)+'</b><br>'+esc(res.universidad||uni)+'<br>'+esc(TALLER_NOMBRE)+'<span class="nota-grande">'+nf.fin.toFixed(2)+' / 5.00</span>Código: '+esc(datos.codigo)+'<br><small>Tome una captura de pantalla como comprobante.</small>';
@@ -1665,5 +1822,127 @@ img,svg{ -webkit-user-drag:none; user-drag:none; }
 </script>
 <!-- ══ FIN PROTECCIÓN ══ -->
 
+
+<!-- ══════════ CALCULADORA DEL TALLER ══════════ -->
+<button id="gcalc-fab" onclick="gcOpen()" title="Abrir la calculadora" aria-label="Abrir la calculadora">&#129518;</button>
+<div id="gcalc" role="dialog" aria-label="Calculadora">
+  <div class="gc-head">
+    <div>&#129518; <span>Calculadora</span></div>
+    <div class="gc-head-btns">
+      <button class="gc-hb gc-side" onclick="gcLado()" title="Pasar al otro lado">&#8646;</button>
+      <button class="gc-hb" onclick="gcMin()" title="Minimizar" id="gc-min">&minus;</button>
+      <button class="gc-hb" onclick="gcClose()" title="Cerrar">&times;</button>
+    </div>
+  </div>
+  <div class="gc-body">
+    <div class="gc-prev" id="gc-prev"></div>
+    <div class="gc-disp" id="gc-disp">0</div>
+    <div class="gc-keys">
+      <button class="gc-k cl" onclick="gcClear()">C</button>
+      <button class="gc-k op" onclick="gcOp('(')">(</button>
+      <button class="gc-k op" onclick="gcOp(')')">)</button>
+      <button class="gc-k op" onclick="gcOp('/')">&divide;</button>
+      <button class="gc-k" onclick="gcNum('7')">7</button>
+      <button class="gc-k" onclick="gcNum('8')">8</button>
+      <button class="gc-k" onclick="gcNum('9')">9</button>
+      <button class="gc-k op" onclick="gcOp('*')">&times;</button>
+      <button class="gc-k" onclick="gcNum('4')">4</button>
+      <button class="gc-k" onclick="gcNum('5')">5</button>
+      <button class="gc-k" onclick="gcNum('6')">6</button>
+      <button class="gc-k op" onclick="gcOp('-')">&minus;</button>
+      <button class="gc-k" onclick="gcNum('1')">1</button>
+      <button class="gc-k" onclick="gcNum('2')">2</button>
+      <button class="gc-k" onclick="gcNum('3')">3</button>
+      <button class="gc-k op" onclick="gcOp('+')">+</button>
+      <button class="gc-k" onclick="gcNum('0')">0</button>
+      <button class="gc-k" onclick="gcNum('.')">.</button>
+      <button class="gc-k bk" onclick="gcBack()" title="Borrar el ultimo caracter">&#9003;</button>
+      <button class="gc-k eq" onclick="gcEq()">=</button>
+    </div>
+    <div class="gc-hint">&#9000; Tambien con el teclado: numeros, + &minus; * / , Enter (=), &#9003; borrar, Esc limpiar</div>
+  </div>
+</div>
+<script>
+/* ══════════ CALCULADORA DEL TALLER ══════════
+   Usa su propio carril (clases gcalc-* en el body) para no taparle el texto al estudiante.
+   El estado se guarda en la sesion para que no se cierre al cambiar de pestana. */
+(function(){
+  var EXPR = '';
+  var KEY = 'gcalc_abierta';
+  function el(i){ return document.getElementById(i); }
+  function fmt(e){ return e.replace(/\*/g,'\u00D7').replace(/\//g,'\u00F7').replace(/-/g,'\u2212'); }
+  function pinta(){ el('gc-disp').textContent = EXPR ? fmt(EXPR) : '0'; }
+  function guarda(){ try{ sessionStorage.setItem(KEY, document.body.classList.contains('gcalc-on') ? (document.body.classList.contains('gcalc-min')?'min':'1') : '0'); }catch(e){} }
+
+  window.gcOpen  = function(){ document.body.classList.add('gcalc-on'); document.body.classList.remove('gcalc-min'); el('gc-min').innerHTML = '&minus;'; guarda(); };
+  window.gcClose = function(){ document.body.classList.remove('gcalc-on','gcalc-min'); guarda(); };
+  window.gcMin   = function(){ var m = document.body.classList.toggle('gcalc-min'); el('gc-min').innerHTML = m ? '&#9633;' : '&minus;'; guarda(); };
+  window.gcLado  = function(){ document.body.classList.toggle('gcalc-left'); };
+
+  window.gcNum = function(n){
+    if (EXPR === '' && n === '.') { EXPR = '0.'; pinta(); return; }
+    if (el('gc-disp').textContent === 'Error') EXPR = '';
+    EXPR += n; pinta();
+  };
+  window.gcOp = function(op){
+    if (EXPR === '' && op !== '(' && op !== '-') return;
+    if (el('gc-disp').textContent === 'Error') EXPR = '';
+    EXPR += op; pinta();
+  };
+  window.gcClear = function(){ EXPR = ''; el('gc-disp').textContent = '0'; el('gc-prev').textContent = ''; };
+  window.gcBack  = function(){ if (el('gc-disp').textContent === 'Error') { window.gcClear(); return; } EXPR = EXPR.slice(0,-1); pinta(); };
+  window.gcEq = function(){
+    if (!EXPR) return;
+    try {
+      if (!/^[\d+\-*/().\s]+$/.test(EXPR)) throw 0;
+      var r = Function('"use strict";return (' + EXPR + ')')();
+      if (!isFinite(r)) throw 0;
+      r = Math.round(r * 1e6) / 1e6;
+      el('gc-prev').textContent = fmt(EXPR) + ' =';
+      el('gc-disp').textContent = String(r);
+      EXPR = String(r);
+    } catch (e) { el('gc-disp').textContent = 'Error'; EXPR = ''; }
+  };
+
+  /* Teclado: solo cuando el cursor NO esta en una casilla de respuesta del taller */
+  document.addEventListener('keydown', function(e){
+    if (!document.body.classList.contains('gcalc-on') || document.body.classList.contains('gcalc-min')) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key, c = e.code || '';
+    var np = {NumpadDecimal:'.',NumpadAdd:'+',NumpadSubtract:'-',NumpadMultiply:'*',NumpadDivide:'/',NumpadEnter:'Enter'};
+    if (/^Numpad[0-9]$/.test(c)) k = c.slice(6); else if (np[c]) k = np[c];
+    var lab = null;
+    if (/^[0-9]$/.test(k)) { window.gcNum(k); lab = k; }
+    else if (k === '.' || k === ',') { window.gcNum('.'); lab = '.'; }
+    else if (k === '+') { window.gcOp('+'); lab = '+'; }
+    else if (k === '-') { window.gcOp('-'); lab = '\u2212'; }
+    else if (k === '*' || k === 'x' || k === 'X') { window.gcOp('*'); lab = '\u00D7'; }
+    else if (k === '/') { window.gcOp('/'); lab = '\u00F7'; }
+    else if (k === '(' || k === ')') { window.gcOp(k); lab = k; }
+    else if (k === 'Enter' || k === '=') { window.gcEq(); lab = '='; }
+    else if (k === 'Backspace') { window.gcBack(); lab = '\u232B'; }
+    else if (k === 'Escape' || k === 'Delete') { window.gcClear(); lab = 'C'; }
+    else return;
+    e.preventDefault();
+    var btns = document.querySelectorAll('#gcalc .gc-k');
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].textContent.trim() === lab) {
+        btns[i].classList.add('gc-press');
+        setTimeout((function(b){ return function(){ b.classList.remove('gc-press'); }; })(btns[i]), 120);
+        break;
+      }
+    }
+  });
+
+  /* Restaurar el estado al abrir la guia */
+  try {
+    var v = sessionStorage.getItem(KEY);
+    if (v === '1') window.gcOpen();
+    else if (v === 'min') { window.gcOpen(); window.gcMin(); }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
